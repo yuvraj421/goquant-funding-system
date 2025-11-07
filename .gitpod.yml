@@ -1,0 +1,22 @@
+image: gitpod/workspace-full:latest
+tasks:
+  - name: Prepare
+    init: |
+      sudo apt-get update
+      sudo apt-get install -y postgresql-client
+      rustup toolchain install 1.75.0
+  - name: Infra
+    command: |
+      docker compose up -d
+      sleep 3
+      export DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/funding
+      psql "$DATABASE_URL" -f migrations/0001_create_tables.sql || true
+      psql "$DATABASE_URL" -f migrations/0002_indexes.sql || true
+  - name: Run service
+    command: |
+      cp .env.example .env || true
+      cd service && cargo run
+ports:
+  - port: 8080
+    visibility: public
+    onOpen: open-preview

@@ -1,0 +1,9 @@
+target/
+**/target/
+.DS_Store
+node_modules/
+.env
+.anchor/
+.solana/
+.vscode/
+.devcontainer/.cache/
